@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPK Rekomendasi Anime - TOPSIS Method</title>
+    <meta name="description" content="Sistem Pendukung Keputusan untuk rekomendasi anime menggunakan metode TOPSIS.">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="hero">
+        <h1 class="glow-text">SPK Rekomendasi Anime</h1>
+        <p class="subtitle">Sistem Pendukung Keputusan menggunakan algoritma evaluasi TOPSIS</p>
+    </header>
+    
+    <main class="container">
+        <!-- Pengaturan Bobot -->
+        <section class="card form-section glass-effect">
+            <div class="card-header">
+                <h2>Pengaturan Bobot Kriteria</h2>
+                <p>Tentukan bobot prioritas untuk menghitung rekomendasi (Skala 1 - 5).</p>
+            </div>
+            
+            <form id="weightForm" onsubmit="event.preventDefault(); calculateTopsis();">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label for="wRating">Rating <span class="badge badge-benefit">Benefit</span></label>
+                        <input type="number" id="wRating" value="5" min="1" max="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="wPopularity">Popularitas <span class="badge badge-benefit">Benefit</span></label>
+                        <input type="number" id="wPopularity" value="4" min="1" max="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="wEpisode">Jumlah Episode <span class="badge badge-cost">Cost</span></label>
+                        <input type="number" id="wEpisode" value="3" min="1" max="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="wGenre">Kesesuaian Genre <span class="badge badge-benefit">Benefit</span></label>
+                        <input type="number" id="wGenre" value="4" min="1" max="5" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="wYear">Tahun Rilis <span class="badge badge-benefit">Benefit</span></label>
+                        <input type="number" id="wYear" value="2" min="1" max="5" required>
+                    </div>
+                </div>
+                <div class="action-bar" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+                    <div style="display: flex; gap: 1rem;">
+                        <button type="submit" class="btn btn-primary">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+                            Hitung Rekomendasi
+                        </button>
+                        <button type="button" class="btn btn-secondary" onclick="resetWeights()">
+                            Reset Bobot
+                        </button>
+                    </div>
+                    <div style="display: flex; gap: 10px;">
+                        <label for="excelUpload" class="btn btn-secondary" style="cursor: pointer; border-color: #8b5cf6; color: #c084fc;">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="17 8 12 3 7 8"></polyline><line x1="12" y1="3" x2="12" y2="15"></line></svg>
+                            Import Excel
+                        </label>
+                        <input type="file" id="excelUpload" accept=".xlsx, .xls, .csv" style="display: none;" onchange="handleExcelUpload(event)">
+                        <button type="button" class="btn btn-secondary" style="font-size: 0.9rem;" onclick="downloadTemplate()">
+                            Unduh Template
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <!-- Hasil Rekomendasi -->
+        <section class="card result-section glass-effect" id="resultCard" style="display: none;">
+            <div class="card-header">
+                <h2>Rekomendasi Terbaik Berdasarkan Preferensi</h2>
+                <p>Diurutkan berdasarkan nilai preferensi tertinggi TOPSIS.</p>
+            </div>
+            
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>🏆 Rank</th>
+                            <th>Nama Anime</th>
+                            <th>Nilai Preferensi</th>
+                            <th title="Rating (Skala 1-10)">Rating</th>
+                            <th title="Popularitas (Score)">Pop.</th>
+                            <th title="Jumlah Episode">Eps.</th>
+                            <th title="Kesesuaian Genre (Skala 1-5)">Genre</th>
+                            <th title="Tahun Rilis">Tahun</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultBody">
+                        <!-- Output will be generated here by JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <!-- Data alternatif disembunyikan agar layout lebih bersih sesuai permintaan -->
+    </main>
+
+    <footer class="footer">
+        <p>&copy; 2026 SPK Rekomendasi Anime (Metode TOPSIS) - Dibuat untuk hasil yang memukau ✨</p>
+    </footer>
+
+    <!-- Tambahkan library SheetJS untuk memproses Excel di browser tanpa backend -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
